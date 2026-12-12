@@ -73,7 +73,7 @@ A few things I have done at Shopify in the last 6 months:
 
 - Cleared an outdated board with 37 tasks — reviewed them all, wrote 9 PRs, and closed what was stale. Took me 2 hours.
 - Got root cause analysis on issues across massive, billion-row telemetry and log data, in minutes.
-- Used autoresearch to improve one of our platforms, moving background processing time from 22 hours down to 40 minutes — it traced the bottleneck to how we were batching the work, not to the hardware. (No compute power added 😉)
+- Used autoresearch to improve one of our platforms, moving background processing time from most of a day down to under 90 minutes — it traced the bottleneck to how we were batching the work, not to the hardware. (No compute power added 😉)
 - Removed 5 stale gems from our MASSIVE Gemfile.
 
 That is my view from my own work. But this also changed how I work with teammates. I have given presentations and run multiple 1:1s helping colleagues learn and use Pi as well. My whole goal was to unblock them, and let them be better.
