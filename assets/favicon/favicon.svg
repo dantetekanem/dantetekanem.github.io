@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .globe { fill: #efefeb; }
+      .dust { fill: #171918; }
+      .city { fill: #7852ac; }
+    }
+  </style>
+  <circle class="globe" cx="8" cy="8" r="7.85" fill="#171918"/>
+  <g class="dust" transform="rotate(-20 8 8)" fill="#efefeb">
+    <circle cx="3.16" cy="5.62" r="0.62"/>
+    <circle cx="4.98" cy="3.6" r="0.88"/>
+    <circle cx="7.56" cy="2.95" r="1.14"/>
+    <circle cx="10.64" cy="3.18" r="0.72"/>
+    <circle cx="2.96" cy="8.19" r="0.87"/>
+    <circle cx="4.99" cy="6.51" r="1.18"/>
+    <circle cx="7.88" cy="5.78" r="1.23"/>
+    <circle class="city" cx="11.35" cy="6.19" r="1.45" fill="#c4a1f6"/>
+    <circle cx="3.76" cy="10.85" r="0.8"/>
+    <circle cx="6.04" cy="9.6" r="1.02"/>
+    <circle cx="9.07" cy="9.08" r="0.86"/>
+    <circle cx="12.09" cy="9.48" r="0.52"/>
+    <circle cx="6.12" cy="12.66" r="0.77"/>
+    <circle cx="8.61" cy="12.08" r="0.74"/>
+    <circle cx="11.22" cy="12" r="0.45"/>
+  </g>
+</svg>

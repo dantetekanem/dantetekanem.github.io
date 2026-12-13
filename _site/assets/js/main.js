@@ -1,64 +1,34 @@
-document.addEventListener('DOMContentLoaded', function() {
-  // Wire up theme toggle button
-  const btn = document.getElementById('theme-toggle');
-  if (btn) {
-    btn.addEventListener('click', function() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    });
+const root = document.documentElement;
+const button = document.getElementById('theme-toggle');
+
+function switchTheme() {
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  try {
+    localStorage.setItem('theme', theme);
+  } catch { /* Keep the choice for this page when storage is blocked. */ }
+}
+
+button.hidden = false;
+button.addEventListener('click', () => {
+  if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.startViewTransition(switchTheme);
+  } else {
+    switchTheme();
   }
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-  // Clone the header for the sticky version
-  const originalHeader = document.querySelector('.header-row');
-  if (!originalHeader) return;
+// A page restored with Back may predate the reader's choice on the next page.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  } catch { /* Keep the current theme. */ }
+});
 
-  // Create sticky header container
-  const stickyHeader = document.createElement('div');
-  stickyHeader.className = 'sticky-header';
-  stickyHeader.innerHTML = originalHeader.outerHTML;
-  document.body.appendChild(stickyHeader);
-
-  // Wire up the cloned theme toggle in the sticky header
-  const stickyToggle = stickyHeader.querySelector('.theme-toggle');
-  if (stickyToggle) {
-    stickyToggle.removeAttribute('id');
-    stickyToggle.addEventListener('click', function() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    });
-  }
-
-  // Flag to track if we're on a post page
-  const isPostPage = document.querySelector('.post') !== null;
-  
-  // Add padding to content on post pages
-  if (isPostPage) {
-    const postContent = document.querySelector('.post-content');
-    if (postContent) {
-      postContent.classList.add('sticky-content-padding');
-    }
-  }
-
-  // Variables for scroll tracking
-  let lastScrollTop = 0;
-  const scrollThreshold = 150; // Show sticky header after scrolling this far
-
-  window.addEventListener('scroll', function() {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-    
-    // Show sticky header when scrolling down past threshold
-    if (currentScroll > scrollThreshold) {
-      stickyHeader.classList.add('visible');
-    } else {
-      stickyHeader.classList.remove('visible');
-    }
-    
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-  }, { passive: true });
-}); 
+for (const link of document.querySelectorAll('.post-content a[href]')) {
+  if (link.origin === location.origin || !['http:', 'https:'].includes(link.protocol)) continue;
+  link.target = '_blank';
+  link.relList.add('noopener', 'noreferrer');
+}

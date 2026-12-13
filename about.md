@@ -4,11 +4,14 @@ title: About
 permalink: /about/
 ---
 
-<div class="about">
-<img class="about-photo" src="{{ '/assets/images/leo-crt-transition.gif' | relative_url }}" alt="Neon-blue illustrated portrait of Leo" width="200" height="400">
 <div class="about-text" markdown="1">
 
 # About Me
+
+<figure class="about-portrait" markdown="0">
+  <img class="day" src="{{ '/assets/images/about.webp' | relative_url }}" width="896" height="896" loading="lazy" alt="Line drawing of Leonardo with his dog and a T. rex">
+  <img class="night" src="{{ '/assets/images/about-dark.webp' | relative_url }}" width="896" height="896" loading="lazy" alt="Line drawing of Leonardo with his dog and a T. rex">
+</figure>
 
 Hey there! My name is Leonardo, but call me Leo. I'm a software engineer, deeply passionate about creating things and about making the world a more amazing place. I believe coding is magic: we turn thin air (okay, not exactly thin air, more like electrons and bytes) into real, impactful change in the world. Information moves fast, and I love the hard challenges that come with it.
 
@@ -18,5 +21,4 @@ Speaking of work, I'm currently at Shopify, on the Convert Explore team, where w
 
 This blog is where I share my thoughts and, hopefully, teach you a thing or two along the way.
 
-</div>
 </div>

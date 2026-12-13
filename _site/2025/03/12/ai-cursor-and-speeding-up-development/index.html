@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" id="top">
 <head>
-  <script>!function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}()</script>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Storage is optional. */ }
+</script>
 <title>AI, Cursor and speeding up development - Leo&#39;s Blog - leonardopereira.com</title>
-<meta name="description" content="Building this blog from zero to production took one hour. The real lesson was not speed, but how scope, review, and responsibility turn AI output into produc...">
-
-<!-- Stylesheets -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/vendor/slot-text/style.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
-
-<!-- Feed and SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://blog.leonardopereira.com/feed.xml" title="Leo&apos;s Blog - leonardopereira.com" />
 <!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>AI, Cursor and speeding up development | Leo’s Blog - leonardopereira.com</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="AI, Cursor and speeding up development" />
 <meta property="og:locale" content="en_US" />
@@ -35,86 +30,66 @@
 {"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-03-12T17:38:00-04:00","datePublished":"2025-03-12T17:38:00-04:00","description":"Building this blog from zero to production took one hour. The real lesson was not speed, but how scope, review, and responsibility turn AI output into production-ready work.","headline":"AI, Cursor and speeding up development","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.leonardopereira.com/2025/03/12/ai-cursor-and-speeding-up-development/"},"url":"https://blog.leonardopereira.com/2025/03/12/ai-cursor-and-speeding-up-development/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1793851919">
-<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" sizes="any">
 
 </head>
 <body>
-  <div class="hud-frame" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <div class="header-row">
-      <a href="/" class="site-brand">
-        <svg class="site-logo" viewBox="0 8 48 32" aria-hidden="true" focusable="false"><use href="/assets/logo.svg?v=1793851919#logo"/></svg>
-        <span class="site-title">Leo's Blog</span>
-      </a>
-      <div class="header-right">
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/experiments/" class="nav-link">Experiments</a>
-        
-        <button class="language-toggle" type="button" data-i18n-toggle aria-label="Switch language to Portuguese (Brazil)" aria-pressed="false">
-          <span class="language-toggle-label" data-i18n-toggle-label>PT-BR</span>
-        </button>
-        
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark mode">
-          <svg class="theme-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="theme-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        
-          <a href="/" class="btn-profile">Back to Blog</a>
-        
-      </div>
-    </div>
+    <a class="site-brand" href="https://www.leonardopereira.com">Leonardo Pereira <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="true">Blog</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+      <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+    </button>
+    <svg class="drift" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -18 440 36 S725 66 810 36 S1015 0 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -9 440 36 S725 61 810 36 S1015 6 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 0 440 36 S725 56 810 36 S1015 12 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 9 440 36 S725 51 810 36 S1015 18 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 18 440 36 S725 46 810 36 S1015 24 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 27 440 36 S725 41 810 36 S1015 30 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 36 440 36 S725 36 810 36 S1015 36 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 45 440 36 S725 31 810 36 S1015 42 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 54 440 36 S725 26 810 36 S1015 48 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 63 440 36 S725 21 810 36 S1015 54 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 72 440 36 S725 16 810 36 S1015 60 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 81 440 36 S725 11 810 36 S1015 66 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 90 440 36 S725 6 810 36 S1015 72 1200 36"/>
+    </svg>
   </header>
 
-  <main class="page-content">
-    
-
-
-<article class="post" data-i18n-post data-i18n-default-lang="en" data-i18n-active-lang="en">
+  <main class="page-content" id="content" tabindex="-1">
+    <article class="post">
   <header class="post-header">
-    <h1 class="post-title">
-      
-      <span data-i18n-text data-i18n-en="AI, Cursor and speeding up development" data-i18n-pt-br="AI, Cursor e acelerando o desenvolvimento">AI, Cursor and speeding up development</span>
-      
-    </h1>
+    <h1 class="post-title">AI, Cursor and speeding up development</h1>
     <div class="post-meta">
-      
-      <time datetime="2025-03-12T17:38:00-04:00">
-        
-        <span data-i18n-text data-i18n-en="Mar 12, 2025" data-i18n-pt-br="12 de março de 2025">Mar 12, 2025</span>
-        
-      </time>
+      <time datetime="2025-03-12T17:38:00-04:00">Mar 12, 2025</time>
       
       
-      <span class="post-categories">
-        · <span data-i18n-text data-i18n-en="Categories:" data-i18n-pt-br="Categorias:">Categories:</span>
+      <span class="post-categories">·
         
+        <a href="/categories/#programming">programming</a>,
         
+        <a href="/categories/#ai">ai</a>,
         
-        <a href="/categories/#programming" data-i18n-text data-i18n-en="programming" data-i18n-pt-br="programação">programming</a>, 
-        
-        
-        
-        <a href="/categories/#ai" data-i18n-text data-i18n-en="ai" data-i18n-pt-br="AI">ai</a>, 
-        
-        
-        
-        <a href="/categories/#software-development" data-i18n-text data-i18n-en="software development" data-i18n-pt-br="desenvolvimento de software">software development</a>
+        <a href="/categories/#software-development">software development</a>
         
       </span>
       
     </div>
   </header>
 
-  <div class="header-content-separator">
-    <div class="custom-hr"></div>
-  </div>
+  <hr>
 
-  <div class="post-content" data-i18n-content-root>
-    
-    <section class="post-content-language" data-i18n-content="en" lang="en">
-      <p>I was able to make this blog from zero to production in 1 hour. Including:</p>
+  <div class="post-content">
+    <p>I was able to make this blog from zero to production in 1 hour. Including:</p>
 <ul>
   <li>Blog engine with Jekyll (Markdown ❤️)</li>
   <li>Hosting on Github for availability</li>
@@ -154,125 +129,34 @@ AI is not a panacea; it hallucinates constantly. You need to feed it good direct
 
 <p>Use AI, improve your game. Take responsibility. <span style="color: #F2C94C;">Happy coding!</span></p>
 
-    </section>
-    <section class="post-content-language" data-i18n-content="pt-br" lang="pt-BR" hidden>
-      <p>Consegui levar este blog do zero à produção em 1 hora. Incluindo:</p>
-<ul>
-  <li>Motor do blog com Jekyll (Markdown ❤️)</li>
-  <li>Hospedagem no Github para disponibilidade</li>
-  <li>CSS inspirado no meu site pessoal</li>
-  <li>Suporte a highlight de código</li>
-  <li>Mapeamento e revisão de SEO</li>
-  <li>3 posts (incluindo este)</li>
-  <li>Encaminhamento de DNS de blog.leonardopereira.com para dantetekanem.github.io</li>
-</ul>
-
-<p>Como? <code class="language-plaintext highlighter-rouge">Ruby</code> e <code class="language-plaintext highlighter-rouge">Cursor</code> são a resposta. O primeiro dispensa apresentações: <a href="https://jekyllrb.com/">Jekyll</a> é uma gem incrível que existe há muito tempo, e o <a href="https://pages.github.com/">Github Pages</a> também oferece várias formas fáceis de começar um novo site. Você só precisa ter um repositório <code class="language-plaintext highlighter-rouge">username/username.github.io</code>.
-Mas, sem o <a href="https://www.cursor.com/">Cursor</a>, isso teria levado o dia inteiro, ou talvez até alguns dias. Em vez disso, usando o poder do Composer, <code class="language-plaintext highlighter-rouge">claude-3.7-sonnet-thinking</code> e algumas boas instruções, ele criou tudo do zero, autocorrigiu os problemas e entregou um primeiro rascunho perfeito.</p>
-
-<p>Não houve mágica nos meus comandos. Eu não tenho o conjunto exato de instruções, mas foi algo mais ou menos assim:</p>
-<ul>
-  <li>Vamos criar um novo blog usando Jekyll; quero que ele pareça com meu site pessoal: leonardopereira.com</li>
-  <li>~ O Claude começou a trabalhar, pegou todas as gems, rodou os comandos e mais um pouco.</li>
-  <li>Parei parte do progresso e pedi para não usar comentários por enquanto, porque eu queria avaliá-los melhor.</li>
-  <li>~ Na primeira sessão de debug, o CSS não estava funcionando. Reclamei, e ele fez o próprio debugging e identificou que o SASS não estava funcionando. Depois de algumas tentativas, decidiu usar CSS puro (uma ótima escolha, na verdade).</li>
-  <li>Adicionei umas 10 instruções para deixar o CSS exatamente do jeito que eu queria, depois de navegar e corrigir.</li>
-  <li>Para os posts, reescrevi tudo com a minha própria voz e pedi para corrigir qualquer problema de gramática ou comunicação ruim, para que eu pudesse melhorar a qualidade deste blog.</li>
-</ul>
-
-<p>E sim, é isso. Metade do outro tempo foi gasto apontando o DNS correto no Squarespace e no Github.</p>
-
-<h2 id="alguns-aprendizados">Alguns aprendizados</h2>
-
-<p>Agora este é um post interessante da minha parte. Eu tive alguns problemas com o Cursor no passado. A maioria deles eu resolvi com <a href="https://docs.cursor.com/context/rules-for-ai">Rules</a> e aprendendo formas melhores de usar a plataforma. Mas a tecnologia é, sem dúvida, uma das melhores coisas que temos. Muitos dos meus problemas caíam em uma coisa: engenheiros ruins.
-Eu já vi muitas pessoas escrevendo código <em>horrível</em> usando AI, fazendo deploy em produção, chamando de pronto, e depois o PagerDuty me chamando de volta explicando que tudo caiu.
-AI não é uma panaceia; ela alucina o tempo todo. Você precisa alimentá-la com boas direções, mas mais do que isso. Você precisa ler o que está acontecendo, precisa questionar se o código produzido faz sentido e se ele realmente está resolvendo o problema da forma correta. Pedir algo, subir o servidor e ver os resultados é incrível. Mas isso não é código pronto para produção. Um bom engenheiro precisa escrever bom código, entender design e usar AI pelo que ela é: uma ferramenta fantástica para ajudar a melhorar seu trabalho.</p>
-
-<p>Eu tive preconceito contra o Cursor por um tempo, baseado em experiências ruins. Felizmente, esse não é mais o caso. Estou criando um novo app com funcionalidades que, de outra forma, levariam anos, e devo ter um protótipo nos próximos meses, trabalhando nele apenas no meu tempo livre.</p>
-
-<h2 id="sobre-escopo">Sobre escopo</h2>
-
-<p>Outra coisa extremamente valiosa para tirar o melhor da AI é: isolar seu escopo. Tenho usado bastante o ChatGPT para isso. Abro uma nova sessão e dou todo o contexto do que quero realizar — corrigir um bug, criar uma nova funcionalidade etc. Depois, forneço os arquivos e começo a iterar com essa informação. Esse isolamento diminui muito o nível de alucinações, ajudando bastante a corrigir problemas e <strong>fazer a coisa acontecer</strong>. E, de novo, eu reviso tudo. Se não sei alguma coisa, pergunto ao modelo o que significa. Ele está me ajudando a construir algo, mas eu ainda mantenho a responsabilidade por tudo.</p>
-
-<p>Use AI, eleve o seu jogo. Assuma responsabilidade. <span style="color: #F2C94C;">Happy coding!</span></p>
-
-    </section>
-    
   </div>
-
-  
   <div class="post-tags">
-    <strong><span data-i18n-text data-i18n-en="Tags:" data-i18n-pt-br="Tags:">Tags:</span></strong>
+    <strong>Tags:</strong>
     
+    <a href="/tags/#ai" class="post-tag">ai</a>
     
+    <a href="/tags/#cursor" class="post-tag">cursor</a>
     
-    <a href="/tags/#ai" class="post-tag" data-i18n-text data-i18n-en="ai" data-i18n-pt-br="AI">ai</a>
+    <a href="/tags/#10x-engineer" class="post-tag">10x engineer</a>
     
-    
-    
-    <a href="/tags/#cursor" class="post-tag" data-i18n-text data-i18n-en="cursor" data-i18n-pt-br="Cursor">cursor</a>
-    
-    
-    
-    <a href="/tags/#10x-engineer" class="post-tag" data-i18n-text data-i18n-en="10x engineer" data-i18n-pt-br="10x engineer">10x engineer</a>
-    
-  </div>
-  
-
-  <div class="post-navigation-separator">
-    <div class="custom-hr"></div>
   </div>
 
-  <div class="post-navigation">
-    <div class="post-navigation-prev">
-      
-      <a href="/2025/03/12/comments-and-storytelling/" title="Comments and Storytelling">
-        &laquo; Comments and Storytelling
-      </a>
-      
-    </div>
-    <div class="post-navigation-next">
-      
-      <a href="/2025/03/17/running-a-rails-2-3-4-and-ruby-1-9-3-project-from-2009/" title="Running a Rails 2.3.4 and Ruby 1.9.3 Project from 2009!">
-        Running a Rails 2.3.4 and R... &raquo;
-      </a>
-      
-    </div>
-  </div>
+  <nav class="post-navigation" aria-label="More posts">
+    <a rel="prev" href="/2025/03/12/comments-and-storytelling/">
+      <span>← Older</span>Comments and Storytelling
+    </a>
+    <a rel="next" href="/2025/03/17/running-a-rails-2-3-4-and-ruby-1-9-3-project-from-2009/">
+      <span>Newer →</span>Running a Rails 2.3.4 and Ruby 1.9.3 Project from 2009!
+    </a>
+  </nav>
 </article>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const postContent = document.querySelector('.post-content');
-    if (!postContent) return;
-
-    // Get all links within the post content only (not navigation or other areas)
-    const postContentLinks = postContent.getElementsByTagName('a');
-    
-    // For each link in the post content
-    for (let i = 0; i < postContentLinks.length; i++) {
-      const link = postContentLinks[i];
-      
-      // Skip links that are already set to open in a new window
-      if (!link.hasAttribute('target')) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
-      }
-      
-      // Skip links to the same site (internal links)
-      if (link.hostname === window.location.hostname) {
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-      }
-    }
-  });
-</script> 
   </main>
 
   <footer class="site-footer">
-    <div class="footer-line" aria-hidden="true"></div>
-    <p>Built with Jekyll · Set in Inter · Hosted on GitHub Pages</p>
-    <p class="footer-meta">© 2026 Leonardo Pereira · <a href="https://www.leonardopereira.com">leonardopereira.com</a> · <a href="/feed.xml">RSS</a></p>
+    <a href="/">All posts</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <!-- Google tag (gtag.js) -->
@@ -285,8 +169,7 @@ AI não é uma panaceia; ela alucina o tempo todo. Você precisa alimentá-la co
     gtag('config', 'G-PB8KG1169H');
   </script>
 
-  <!-- Custom scripts -->
   <script src="/assets/js/main.js"></script>
-  <script type="module" src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/dust.js"></script>
 </body>
 </html>

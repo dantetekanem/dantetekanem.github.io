@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" id="top">
 <head>
-  <script>!function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}()</script>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Storage is optional. */ }
+</script>
 <title>About - Leo&#39;s Blog - leonardopereira.com</title>
-<meta name="description" content="Personal blog where I share my thoughts about programming, technology, and other interesting topics.">
-
-<!-- Stylesheets -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/vendor/slot-text/style.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
-
-<!-- Feed and SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://blog.leonardopereira.com/feed.xml" title="Leo&apos;s Blog - leonardopereira.com" />
 <!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>About | Leo’s Blog - leonardopereira.com</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="About" />
 <meta property="og:locale" content="en_US" />
@@ -33,58 +28,67 @@
 {"@context":"https://schema.org","@type":"WebSite","description":"Personal blog where I share my thoughts about programming, technology, and other interesting topics.","headline":"About","name":"Leo’s Blog - leonardopereira.com","url":"https://blog.leonardopereira.com/about/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1793851919">
-<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" sizes="any">
 
 </head>
 <body>
-  <div class="hud-frame" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <div class="header-row">
-      <a href="/" class="site-brand">
-        <svg class="site-logo" viewBox="0 8 48 32" aria-hidden="true" focusable="false"><use href="/assets/logo.svg?v=1793851919#logo"/></svg>
-        <span class="site-title">Leo's Blog</span>
-      </a>
-      <div class="header-right">
-        <a href="/about/" class="nav-link" aria-current="page">About</a>
-        <a href="/experiments/" class="nav-link">Experiments</a>
-        
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark mode">
-          <svg class="theme-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="theme-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        
-          <a href="/" class="btn-profile">Back to Blog</a>
-        
-      </div>
-    </div>
+    <a class="site-brand" href="https://www.leonardopereira.com">Leonardo Pereira <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/">Blog</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/" aria-current="page">About</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+      <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+    </button>
+    <svg class="drift" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -18 440 36 S725 66 810 36 S1015 0 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -9 440 36 S725 61 810 36 S1015 6 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 0 440 36 S725 56 810 36 S1015 12 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 9 440 36 S725 51 810 36 S1015 18 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 18 440 36 S725 46 810 36 S1015 24 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 27 440 36 S725 41 810 36 S1015 30 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 36 440 36 S725 36 810 36 S1015 36 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 45 440 36 S725 31 810 36 S1015 42 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 54 440 36 S725 26 810 36 S1015 48 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 63 440 36 S725 21 810 36 S1015 54 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 72 440 36 S725 16 810 36 S1015 60 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 81 440 36 S725 11 810 36 S1015 66 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 90 440 36 S725 6 810 36 S1015 72 1200 36"/>
+    </svg>
   </header>
 
-  <main class="page-content">
-    <div class="about">
-<img class="about-photo" src="/assets/images/leo-crt-transition.gif" alt="Neon-blue illustrated portrait of Leo" width="200" height="400" />
-<div class="about-text">
+  <main class="page-content" id="content" tabindex="-1">
+    <div class="about-text">
 
-    <h1 id="about-me">About Me</h1>
+  <h1 id="about-me">About Me</h1>
 
-    <p>Hey there! My name is Leonardo, but call me Leo. I’m a software engineer, deeply passionate about creating things and about making the world a more amazing place. I believe coding is magic: we turn thin air (okay, not exactly thin air, more like electrons and bytes) into real, impactful change in the world. Information moves fast, and I love the hard challenges that come with it.</p>
+  <figure class="about-portrait">
+  <img class="day" src="/assets/images/about.webp" width="896" height="896" loading="lazy" alt="Line drawing of Leonardo with his dog and a T. rex" />
+  <img class="night" src="/assets/images/about-dark.webp" width="896" height="896" loading="lazy" alt="Line drawing of Leonardo with his dog and a T. rex" />
+</figure>
 
-    <p>I started coding early, at 13 (so, more than 20 years of coding now), and I was extremely lucky to find what I love to do so young. My hobby is coding. My work is coding.</p>
+  <p>Hey there! My name is Leonardo, but call me Leo. I’m a software engineer, deeply passionate about creating things and about making the world a more amazing place. I believe coding is magic: we turn thin air (okay, not exactly thin air, more like electrons and bytes) into real, impactful change in the world. Information moves fast, and I love the hard challenges that come with it.</p>
 
-    <p>Speaking of work, I’m currently at Shopify, on the Convert Explore team, where we dive into the depths of creation to find more amazing ways to bring new merchants onto our platform. Some of my recent work includes speeding up signup to 3.5 seconds, <a href="https://www.shopify.com/ca/gmv-promotion/terms-and-conditions" target="_blank" rel="noopener noreferrer">GMV Rewards</a>, and the <a href="https://www.shopify.com/agentic-plan" target="_blank" rel="noopener noreferrer">Agentic Plan</a>. And we’re cooking much, much more.</p>
+  <p>I started coding early, at 13 (so, more than 20 years of coding now), and I was extremely lucky to find what I love to do so young. My hobby is coding. My work is coding.</p>
 
-    <p>This blog is where I share my thoughts and, hopefully, teach you a thing or two along the way.</p>
+  <p>Speaking of work, I’m currently at Shopify, on the Convert Explore team, where we dive into the depths of creation to find more amazing ways to bring new merchants onto our platform. Some of my recent work includes speeding up signup to 3.5 seconds, <a href="https://www.shopify.com/ca/gmv-promotion/terms-and-conditions" target="_blank" rel="noopener noreferrer">GMV Rewards</a>, and the <a href="https://www.shopify.com/agentic-plan" target="_blank" rel="noopener noreferrer">Agentic Plan</a>. And we’re cooking much, much more.</p>
 
-  </div>
+  <p>This blog is where I share my thoughts and, hopefully, teach you a thing or two along the way.</p>
+
 </div>
 
   </main>
 
   <footer class="site-footer">
-    <div class="footer-line" aria-hidden="true"></div>
-    <p>Built with Jekyll · Set in Inter · Hosted on GitHub Pages</p>
-    <p class="footer-meta">© 2026 Leonardo Pereira · <a href="https://www.leonardopereira.com">leonardopereira.com</a> · <a href="/feed.xml">RSS</a></p>
+    <a href="/">All posts</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <!-- Google tag (gtag.js) -->
@@ -97,8 +101,7 @@
     gtag('config', 'G-PB8KG1169H');
   </script>
 
-  <!-- Custom scripts -->
   <script src="/assets/js/main.js"></script>
-  <script type="module" src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/dust.js"></script>
 </body>
 </html>

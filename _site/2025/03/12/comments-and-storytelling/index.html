@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" id="top">
 <head>
-  <script>!function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}()</script>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Storage is optional. */ }
+</script>
 <title>Comments and Storytelling - Leo&#39;s Blog - leonardopereira.com</title>
-<meta name="description" content="Good comments do not narrate code. They preserve the history, constraints, and business decisions the code cannot explain, so the next refactor does not eras...">
-
-<!-- Stylesheets -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/vendor/slot-text/style.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
-
-<!-- Feed and SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://blog.leonardopereira.com/feed.xml" title="Leo&apos;s Blog - leonardopereira.com" />
 <!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>Comments and Storytelling | Leo’s Blog - leonardopereira.com</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Comments and Storytelling" />
 <meta property="og:locale" content="en_US" />
@@ -35,82 +30,64 @@
 {"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-03-12T15:38:00-04:00","datePublished":"2025-03-12T15:38:00-04:00","description":"Good comments do not narrate code. They preserve the history, constraints, and business decisions the code cannot explain, so the next refactor does not erase something important.","headline":"Comments and Storytelling","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.leonardopereira.com/2025/03/12/comments-and-storytelling/"},"url":"https://blog.leonardopereira.com/2025/03/12/comments-and-storytelling/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1793851919">
-<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" sizes="any">
 
 </head>
 <body>
-  <div class="hud-frame" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <div class="header-row">
-      <a href="/" class="site-brand">
-        <svg class="site-logo" viewBox="0 8 48 32" aria-hidden="true" focusable="false"><use href="/assets/logo.svg?v=1793851919#logo"/></svg>
-        <span class="site-title">Leo's Blog</span>
-      </a>
-      <div class="header-right">
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/experiments/" class="nav-link">Experiments</a>
-        
-        <button class="language-toggle" type="button" data-i18n-toggle aria-label="Switch language to Portuguese (Brazil)" aria-pressed="false">
-          <span class="language-toggle-label" data-i18n-toggle-label>PT-BR</span>
-        </button>
-        
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark mode">
-          <svg class="theme-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="theme-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        
-          <a href="/" class="btn-profile">Back to Blog</a>
-        
-      </div>
-    </div>
+    <a class="site-brand" href="https://www.leonardopereira.com">Leonardo Pereira <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="true">Blog</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+      <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+    </button>
+    <svg class="drift" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -18 440 36 S725 66 810 36 S1015 0 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -9 440 36 S725 61 810 36 S1015 6 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 0 440 36 S725 56 810 36 S1015 12 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 9 440 36 S725 51 810 36 S1015 18 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 18 440 36 S725 46 810 36 S1015 24 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 27 440 36 S725 41 810 36 S1015 30 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 36 440 36 S725 36 810 36 S1015 36 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 45 440 36 S725 31 810 36 S1015 42 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 54 440 36 S725 26 810 36 S1015 48 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 63 440 36 S725 21 810 36 S1015 54 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 72 440 36 S725 16 810 36 S1015 60 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 81 440 36 S725 11 810 36 S1015 66 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 90 440 36 S725 6 810 36 S1015 72 1200 36"/>
+    </svg>
   </header>
 
-  <main class="page-content">
-    
-
-
-<article class="post" data-i18n-post data-i18n-default-lang="en" data-i18n-active-lang="en">
+  <main class="page-content" id="content" tabindex="-1">
+    <article class="post">
   <header class="post-header">
-    <h1 class="post-title">
-      
-      <span data-i18n-text data-i18n-en="Comments and Storytelling" data-i18n-pt-br="Comentários e Storytelling">Comments and Storytelling</span>
-      
-    </h1>
+    <h1 class="post-title">Comments and Storytelling</h1>
     <div class="post-meta">
-      
-      <time datetime="2025-03-12T15:38:00-04:00">
-        
-        <span data-i18n-text data-i18n-en="Mar 12, 2025" data-i18n-pt-br="12 de março de 2025">Mar 12, 2025</span>
-        
-      </time>
+      <time datetime="2025-03-12T15:38:00-04:00">Mar 12, 2025</time>
       
       
-      <span class="post-categories">
-        · <span data-i18n-text data-i18n-en="Categories:" data-i18n-pt-br="Categorias:">Categories:</span>
+      <span class="post-categories">·
         
+        <a href="/categories/#programming">programming</a>,
         
-        
-        <a href="/categories/#programming" data-i18n-text data-i18n-en="programming" data-i18n-pt-br="programação">programming</a>, 
-        
-        
-        
-        <a href="/categories/#software-design" data-i18n-text data-i18n-en="software design" data-i18n-pt-br="design de software">software design</a>
+        <a href="/categories/#software-design">software design</a>
         
       </span>
       
     </div>
   </header>
 
-  <div class="header-content-separator">
-    <div class="custom-hr"></div>
-  </div>
+  <hr>
 
-  <div class="post-content" data-i18n-content-root>
-    
-    <section class="post-content-language" data-i18n-content="en" lang="en">
-      <p>Recently I have stumbled upon this <a href="https://github.com/johnousterhout/aposd-vs-clean-code/blob/main/README.md">discussion</a> between <strong>Uncle Bob</strong> and <strong>John Ousterhout</strong>. It’s a bit aggressive and harsh, but nonetheless it’s worth reading! They go through 3 main topics:</p>
+  <div class="post-content">
+    <p>Recently I have stumbled upon this <a href="https://github.com/johnousterhout/aposd-vs-clean-code/blob/main/README.md">discussion</a> between <strong>Uncle Bob</strong> and <strong>John Ousterhout</strong>. It’s a bit aggressive and harsh, but nonetheless it’s worth reading! They go through 3 main topics:</p>
 
 <ul>
   <li>Refactoring and small methods vs longer methods.</li>
@@ -239,218 +216,36 @@ Frameworks (such as Rails) have <a href="https://github.com/rails/rails/blob/mai
 
 <p><span style="color: #F2C94C;">Happy coding!</span></p>
 
-    </section>
-    <section class="post-content-language" data-i18n-content="pt-br" lang="pt-BR" hidden>
-      <p>Recentemente encontrei esta <a href="https://github.com/johnousterhout/aposd-vs-clean-code/blob/main/README.md">discussão</a> entre <strong>Uncle Bob</strong> e <strong>John Ousterhout</strong>. Ela é um pouco agressiva e dura, mas ainda assim vale a leitura! Eles passam por 3 tópicos principais:</p>
-
-<ul>
-  <li>Refatoração e métodos pequenos vs métodos mais longos.</li>
-  <li>Comentários: úteis ou não?</li>
-  <li>TDD.</li>
-</ul>
-
-<p>Quero discutir o segundo e o terceiro tópicos, mas neste post vou focar no segundo: <em>Comentários!</em></p>
-
-<p>Minha opinião é que comentários devem dar um pedaço de história ou narrativa sobre por que uma decisão foi tomada. Não acho que uma quantidade mínima de comentários e código autodocumentado seja sempre suficiente, embora na maior parte do tempo seja! Mas às vezes existe uma peça faltando sobre por que a decisão foi tomada e, mesmo que o código seja bastante autoexplicativo, o “porquê” não pode ser adivinhado.</p>
-
-<p>Por exemplo, vamos olhar para este método falso de autenticação:</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">User</span> <span class="o">&lt;</span> <span class="no">ApplicationRecord</span>
-  <span class="k">def</span> <span class="nf">authenticate</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
-    <span class="c1"># We don't use has_secure_password here because we needed to maintain</span>
-    <span class="c1"># compatibility with our legacy system that used a custom hashing algorithm.</span>
-    <span class="c1"># This implementation ensures that both old and new passwords work during</span>
-    <span class="c1"># the transition period. See migration plan in JIRA ticket AUTH-4592.</span>
-    <span class="k">return</span> <span class="kp">false</span> <span class="k">if</span> <span class="n">password_digest</span><span class="p">.</span><span class="nf">blank?</span>
-    
-    <span class="k">if</span> <span class="n">password_digest</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s1">'legacy:'</span><span class="p">)</span>
-      <span class="c1"># Legacy algorithm with different salt approach</span>
-      <span class="n">legacy_digest</span> <span class="o">=</span> <span class="n">password_digest</span><span class="p">.</span><span class="nf">sub</span><span class="p">(</span><span class="s1">'legacy:'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-      <span class="no">LegacyPasswordService</span><span class="p">.</span><span class="nf">check</span><span class="p">(</span><span class="n">password</span><span class="p">,</span> <span class="n">legacy_digest</span><span class="p">).</span><span class="nf">tap</span> <span class="k">do</span> <span class="o">|</span><span class="n">result</span><span class="o">|</span>
-        <span class="c1"># Upgrade to bcrypt if login successful with legacy password</span>
-        <span class="n">update</span><span class="p">(</span><span class="ss">password: </span><span class="n">password</span><span class="p">)</span> <span class="k">if</span> <span class="n">result</span>
-      <span class="k">end</span>
-    <span class="k">else</span>
-      <span class="no">BCrypt</span><span class="o">::</span><span class="no">Password</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">password_digest</span><span class="p">).</span><span class="nf">is_password?</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
-    <span class="k">end</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p>O comentário aqui nos diz exatamente <em>por que</em> não estamos usando o <code class="language-plaintext highlighter-rouge">has_secure_password</code> embutido do Rails. Sem esse comentário, alguém poderia pensar “vamos refatorar isso para usar a abordagem padrão” e quebrar a compatibilidade com o sistema legado. O comentário nos dá um insight crucial que nunca obteríamos apenas pelo código!</p>
-
-<p>Aqui vai outro exemplo de um possível sistema de pagamentos:</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">PaymentProcessor</span>
-  <span class="k">def</span> <span class="nf">process_international_payment</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">currency</span><span class="p">,</span> <span class="n">recipient</span><span class="p">)</span>
-    <span class="c1"># Japanese yen amounts must be handled as whole numbers without decimal places</span>
-    <span class="c1"># due to requirements from their banking API. One JPY in our system is sent as 1,</span>
-    <span class="c1"># unlike other currencies where we send the amount in smallest unit (cents)</span>
-    <span class="k">if</span> <span class="n">currency</span><span class="p">.</span><span class="nf">upcase</span> <span class="o">==</span> <span class="s1">'JPY'</span>
-      <span class="n">formatted_amount</span> <span class="o">=</span> <span class="n">amount</span><span class="p">.</span><span class="nf">to_i</span>
-    <span class="k">else</span>
-      <span class="c1"># Convert from dollars to cents for other currencies</span>
-      <span class="n">formatted_amount</span> <span class="o">=</span> <span class="p">(</span><span class="n">amount</span> <span class="o">*</span> <span class="mi">100</span><span class="p">).</span><span class="nf">to_i</span>
-    <span class="k">end</span>
-    
-    <span class="c1"># Stripe has a 25-second timeout for payments to Turkey (see outage report 2023-05-12)</span>
-    <span class="c1"># so we increase our timeout and add retries only for this specific country</span>
-    <span class="n">timeout</span> <span class="o">=</span> <span class="n">recipient</span><span class="p">.</span><span class="nf">country_code</span> <span class="o">==</span> <span class="s1">'TR'</span> <span class="p">?</span> <span class="mi">45</span> <span class="p">:</span> <span class="mi">30</span>
-    
-    <span class="n">api_client</span><span class="p">.</span><span class="nf">create_payment</span><span class="p">(</span>
-      <span class="ss">amount: </span><span class="n">formatted_amount</span><span class="p">,</span>
-      <span class="ss">currency: </span><span class="n">currency</span><span class="p">,</span>
-      <span class="ss">recipient: </span><span class="n">recipient</span><span class="p">,</span>
-      <span class="ss">request_timeout: </span><span class="n">timeout</span>
-    <span class="p">)</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p>Os comentários explicam regras de negócio que não são nada óbvias pelo código. Sem eles, alguém poderia tentar “limpar” o código padronizando a formatação dos valores ou os timeouts, e pronto! Você ganhou bugs sutis em produção que são super difíceis de rastrear.</p>
-
-<p>E se um novo desenvolvedor decidir refatorar o código, o que ele deveria considerar, talvez pense: “por que não usar uma gem <a href="https://github.com/RubyMoney/money">Money</a> para lidar com os detalhes?” Com esses comentários, ele terá informação extra para realmente fazer as melhores mudanças, e não apenas esperar um teste quebrar ou um incêndio precisar ser apagado.</p>
-
-<p>Agora olhe este exemplo, explicando exatamente o que um código deve fazer, em passos nos quais o próprio código já consegue expressar essas ações:</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Order</span> <span class="o">&lt;</span> <span class="no">ApplicationRecord</span>
-  <span class="c1"># This method calculates the total price of the order</span>
-  <span class="k">def</span> <span class="nf">calculate_total</span>
-    <span class="c1"># Initialize the total variable to zero</span>
-    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-    
-    <span class="c1"># Loop through each item in the order</span>
-    <span class="n">order_items</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">item</span><span class="o">|</span>
-      <span class="c1"># Get the price of each item</span>
-      <span class="n">item_price</span> <span class="o">=</span> <span class="n">item</span><span class="p">.</span><span class="nf">price</span>
-      
-      <span class="c1"># Get the quantity of each item</span>
-      <span class="n">quantity</span> <span class="o">=</span> <span class="n">item</span><span class="p">.</span><span class="nf">quantity</span>
-      
-      <span class="c1"># Multiply price by quantity to get item subtotal</span>
-      <span class="n">item_subtotal</span> <span class="o">=</span> <span class="n">item_price</span> <span class="o">*</span> <span class="n">quantity</span>
-      
-      <span class="c1"># Add the item subtotal to the total</span>
-      <span class="n">total</span> <span class="o">+=</span> <span class="n">item_subtotal</span>
-    <span class="k">end</span>
-    
-    <span class="c1"># If there is a discount, subtract it from the total</span>
-    <span class="k">if</span> <span class="n">discount</span><span class="p">.</span><span class="nf">present?</span>
-      <span class="c1"># Get the discount amount</span>
-      <span class="n">discount_amount</span> <span class="o">=</span> <span class="n">discount</span><span class="p">.</span><span class="nf">amount</span>
-      
-      <span class="c1"># Subtract the discount from the total</span>
-      <span class="n">total</span> <span class="o">-=</span> <span class="n">discount_amount</span>
-    <span class="k">end</span>
-    
-    <span class="c1"># Return the final total</span>
-    <span class="k">return</span> <span class="n">total</span>
-  <span class="k">end</span>
-  
-  <span class="c1"># This method checks if an order can be shipped</span>
-  <span class="k">def</span> <span class="nf">ready_to_ship?</span>
-    <span class="c1"># Check if payment has been processed</span>
-    <span class="n">payment_processed</span> <span class="o">=</span> <span class="n">payment</span><span class="p">.</span><span class="nf">completed?</span>
-    
-    <span class="c1"># Check if all items are in stock</span>
-    <span class="n">items_available</span> <span class="o">=</span> <span class="n">order_items</span><span class="p">.</span><span class="nf">all?</span> <span class="p">{</span> <span class="o">|</span><span class="n">item</span><span class="o">|</span> <span class="n">item</span><span class="p">.</span><span class="nf">in_stock?</span> <span class="p">}</span>
-    
-    <span class="c1"># Return true only if payment is processed and items are available</span>
-    <span class="k">return</span> <span class="n">payment_processed</span> <span class="o">&amp;&amp;</span> <span class="n">items_available</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p>Esses comentários no último exemplo não ajudam em nada. Isso é especialmente verdadeiro com Ruby, uma linguagem eloquente. Por que explicar se algo está em estoque quando o próprio Ruby consegue expressar isso claramente com <code class="language-plaintext highlighter-rouge">item.in_stock?</code>?</p>
-
-<p>Esses exemplos mostram exatamente do que estou falando — comentários que vão além de apenas descrever o código. Eles nos dão a história por trás, o <em>porquê</em> das decisões que jamais conseguiríamos adivinhar apenas pelo código. Eles referenciam coisas como restrições históricas, peculiaridades de APIs e regras de negócio que não estão aparentes no código em si. Esse é o valor real de bons comentários!</p>
-
-<p>Agora, comentários devem dar contexto e responder perguntas que o código não consegue responder. Explique os porquês. Caso contrário, seu código deve sempre ser autoexplicativo. Isso inclui usar bons nomes de classes e métodos que sigam bons princípios e tenham bom design. Assim você não vai superengenheirar nada nem adicionar centenas de comentários ruins.
-Frameworks (como Rails) têm <a href="https://github.com/rails/rails/blob/main/activesupport/lib/active_support/concern.rb">ótimos exemplos</a> de comentários que adicionam contexto, explicações e levam você a uma solução correta.</p>
-
-<p><span style="color: #F2C94C;">Happy coding!</span></p>
-
-    </section>
-    
   </div>
-
-  
   <div class="post-tags">
-    <strong><span data-i18n-text data-i18n-en="Tags:" data-i18n-pt-br="Tags:">Tags:</span></strong>
+    <strong>Tags:</strong>
     
+    <a href="/tags/#clean-code" class="post-tag">clean code</a>
     
+    <a href="/tags/#a-philosophy-of-software-design" class="post-tag">a philosophy of software design</a>
     
-    <a href="/tags/#clean-code" class="post-tag" data-i18n-text data-i18n-en="clean code" data-i18n-pt-br="clean code">clean code</a>
+    <a href="/tags/#comments" class="post-tag">comments</a>
     
+    <a href="/tags/#programming" class="post-tag">programming</a>
     
-    
-    <a href="/tags/#a-philosophy-of-software-design" class="post-tag" data-i18n-text data-i18n-en="a philosophy of software design" data-i18n-pt-br="A Philosophy of Software Design">a philosophy of software design</a>
-    
-    
-    
-    <a href="/tags/#comments" class="post-tag" data-i18n-text data-i18n-en="comments" data-i18n-pt-br="comentários">comments</a>
-    
-    
-    
-    <a href="/tags/#programming" class="post-tag" data-i18n-text data-i18n-en="programming" data-i18n-pt-br="programação">programming</a>
-    
-  </div>
-  
-
-  <div class="post-navigation-separator">
-    <div class="custom-hr"></div>
   </div>
 
-  <div class="post-navigation">
-    <div class="post-navigation-prev">
-      
-      <a href="/2025/03/12/welcome-to-my-blog/" title="Welcome to My Blog!">
-        &laquo; Welcome to My Blog!
-      </a>
-      
-    </div>
-    <div class="post-navigation-next">
-      
-      <a href="/2025/03/12/ai-cursor-and-speeding-up-development/" title="AI, Cursor and speeding up development">
-        AI, Cursor and speeding up ... &raquo;
-      </a>
-      
-    </div>
-  </div>
+  <nav class="post-navigation" aria-label="More posts">
+    <a rel="prev" href="/2025/03/12/welcome-to-my-blog/">
+      <span>← Older</span>Welcome to My Blog!
+    </a>
+    <a rel="next" href="/2025/03/12/ai-cursor-and-speeding-up-development/">
+      <span>Newer →</span>AI, Cursor and speeding up development
+    </a>
+  </nav>
 </article>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const postContent = document.querySelector('.post-content');
-    if (!postContent) return;
-
-    // Get all links within the post content only (not navigation or other areas)
-    const postContentLinks = postContent.getElementsByTagName('a');
-    
-    // For each link in the post content
-    for (let i = 0; i < postContentLinks.length; i++) {
-      const link = postContentLinks[i];
-      
-      // Skip links that are already set to open in a new window
-      if (!link.hasAttribute('target')) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
-      }
-      
-      // Skip links to the same site (internal links)
-      if (link.hostname === window.location.hostname) {
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-      }
-    }
-  });
-</script> 
   </main>
 
   <footer class="site-footer">
-    <div class="footer-line" aria-hidden="true"></div>
-    <p>Built with Jekyll · Set in Inter · Hosted on GitHub Pages</p>
-    <p class="footer-meta">© 2026 Leonardo Pereira · <a href="https://www.leonardopereira.com">leonardopereira.com</a> · <a href="/feed.xml">RSS</a></p>
+    <a href="/">All posts</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <!-- Google tag (gtag.js) -->
@@ -463,8 +258,7 @@ Frameworks (como Rails) têm <a href="https://github.com/rails/rails/blob/main/a
     gtag('config', 'G-PB8KG1169H');
   </script>
 
-  <!-- Custom scripts -->
   <script src="/assets/js/main.js"></script>
-  <script type="module" src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/dust.js"></script>
 </body>
 </html>

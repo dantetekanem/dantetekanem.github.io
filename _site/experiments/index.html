@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" id="top">
 <head>
-  <script>!function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}()</script>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Storage is optional. */ }
+</script>
 <title>Experiments - Leo&#39;s Blog - leonardopereira.com</title>
-<meta name="description" content="Personal blog where I share my thoughts about programming, technology, and other interesting topics.">
-
-<!-- Stylesheets -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/vendor/slot-text/style.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
-
-<!-- Feed and SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://blog.leonardopereira.com/feed.xml" title="Leo&apos;s Blog - leonardopereira.com" />
 <!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>Experiments | Leo’s Blog - leonardopereira.com</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Experiments" />
 <meta property="og:locale" content="en_US" />
@@ -33,45 +28,45 @@
 {"@context":"https://schema.org","@type":"WebPage","description":"Personal blog where I share my thoughts about programming, technology, and other interesting topics.","headline":"Experiments","url":"https://blog.leonardopereira.com/experiments/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1793851919">
-<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" sizes="any">
 
 </head>
 <body>
-  <div class="hud-frame" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <div class="header-row">
-      <a href="/" class="site-brand">
-        <svg class="site-logo" viewBox="0 8 48 32" aria-hidden="true" focusable="false"><use href="/assets/logo.svg?v=1793851919#logo"/></svg>
-        <span class="site-title">Leo's Blog</span>
-      </a>
-      <div class="header-right">
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/experiments/" class="nav-link" aria-current="page">Experiments</a>
-        
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark mode">
-          <svg class="theme-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="theme-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        
-          <a href="/" class="btn-profile">Back to Blog</a>
-        
-      </div>
-    </div>
+    <a class="site-brand" href="https://www.leonardopereira.com">Leonardo Pereira <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/">Blog</a>
+      <a href="/experiments/" aria-current="page">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+      <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+    </button>
+    <svg class="drift" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -18 440 36 S725 66 810 36 S1015 0 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -9 440 36 S725 61 810 36 S1015 6 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 0 440 36 S725 56 810 36 S1015 12 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 9 440 36 S725 51 810 36 S1015 18 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 18 440 36 S725 46 810 36 S1015 24 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 27 440 36 S725 41 810 36 S1015 30 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 36 440 36 S725 36 810 36 S1015 36 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 45 440 36 S725 31 810 36 S1015 42 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 54 440 36 S725 26 810 36 S1015 48 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 63 440 36 S725 21 810 36 S1015 54 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 72 440 36 S725 16 810 36 S1015 60 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 81 440 36 S725 11 810 36 S1015 66 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 90 440 36 S725 6 810 36 S1015 72 1200 36"/>
+    </svg>
   </header>
 
-  <main class="page-content">
+  <main class="page-content" id="content" tabindex="-1">
     <div class="experiments-page">
   <section class="experiments-section">
-    <h1 class="section-head">
-  <span class="head-led" aria-hidden="true"></span>
-  <span class="head-code" aria-hidden="true">LAB.01</span>
-  <span class="head-label">Experiments</span>
-  <span class="head-fill" aria-hidden="true"></span>
-  <span class="head-end" aria-hidden="true">EXP.RUN</span>
-</h1>
-
+    <h1 class="section-head">Experiments</h1>
     <p class="section-description">
       Interactive implementations of algorithms and visualizations
     </p>
@@ -182,14 +177,7 @@
   </section>
 
   <section class="experiments-section studies-section">
-    <h2 class="section-head">
-  <span class="head-led" aria-hidden="true"></span>
-  <span class="head-code" aria-hidden="true">LAB.02</span>
-  <span class="head-label">Studies and Curiosities</span>
-  <span class="head-fill" aria-hidden="true"></span>
-  <span class="head-end" aria-hidden="true">LONG.FORM</span>
-</h2>
-
+    <h2 class="section-head">Studies and Curiosities</h2>
     <p class="section-description">
       Long-form interactive studies built from equations, coordinate maps,
       explanations, and physical animations.
@@ -215,9 +203,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-line" aria-hidden="true"></div>
-    <p>Built with Jekyll · Set in Inter · Hosted on GitHub Pages</p>
-    <p class="footer-meta">© 2026 Leonardo Pereira · <a href="https://www.leonardopereira.com">leonardopereira.com</a> · <a href="/feed.xml">RSS</a></p>
+    <a href="/">All posts</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <!-- Google tag (gtag.js) -->
@@ -230,8 +218,7 @@
     gtag('config', 'G-PB8KG1169H');
   </script>
 
-  <!-- Custom scripts -->
   <script src="/assets/js/main.js"></script>
-  <script type="module" src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/dust.js"></script>
 </body>
 </html>

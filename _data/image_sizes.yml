@@ -1,0 +1,18 @@
+# Intrinsic pixels for Markdown images. Keep the source URL identical to the post.
+# The browser scales these proportions to the column or the author’s inline width.
+/assets/images/codereview.png: [1408, 537]
+/assets/images/human-in-the-loop.png: [1774, 887]
+/assets/images/human-loop-approved.png: [1254, 389]
+/assets/images/human-loop.png: [1338, 1175]
+/assets/images/leo-pi.png: [1774, 887]
+/assets/images/pi-coder-print-1.png: [1000, 149]
+/assets/images/pi-coder-print-2.png: [1000, 151]
+/assets/images/pi-coder-print-3.png: [1600, 346]
+/assets/images/pi-coder-print-4.png: [1600, 1034]
+/assets/images/pi-ghostty-env.png: [1024, 643]
+/assets/images/prepare-your-team-for-the-agentic-world.png: [1774, 887]
+/assets/images/sportlog1.png: [2494, 2164]
+/assets/images/sportlog2.png: [2192, 2124]
+/assets/images/whiteboard-defense.png: [1184, 1146]
+https://github.com/dantetekanem/pi-coder/raw/main/docs/assets/code.gif: [960, 626]
+https://github.com/dantetekanem/pi-coder/raw/main/docs/assets/diff.gif: [960, 626]

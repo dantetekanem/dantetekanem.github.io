@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" id="top">
 <head>
-  <script>!function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}()</script>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Storage is optional. */ }
+</script>
 <title>Welcome to My Blog! - Leo&#39;s Blog - leonardopereira.com</title>
-<meta name="description" content="This blog is where I share what I am learning about Ruby, Rails, software, and the interesting things I find while doing the work.">
-
-<!-- Stylesheets -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/vendor/slot-text/style.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
-
-<!-- Feed and SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://blog.leonardopereira.com/feed.xml" title="Leo&apos;s Blog - leonardopereira.com" />
 <!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>Welcome to My Blog! | Leo’s Blog - leonardopereira.com</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Welcome to My Blog!" />
 <meta property="og:locale" content="en_US" />
@@ -35,82 +30,64 @@
 {"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-03-12T15:18:17-04:00","datePublished":"2025-03-12T15:18:17-04:00","description":"This blog is where I share what I am learning about Ruby, Rails, software, and the interesting things I find while doing the work.","headline":"Welcome to My Blog!","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.leonardopereira.com/2025/03/12/welcome-to-my-blog/"},"url":"https://blog.leonardopereira.com/2025/03/12/welcome-to-my-blog/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1793851919">
-<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" sizes="any">
 
 </head>
 <body>
-  <div class="hud-frame" aria-hidden="true"></div>
+  <a href="#content" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <div class="header-row">
-      <a href="/" class="site-brand">
-        <svg class="site-logo" viewBox="0 8 48 32" aria-hidden="true" focusable="false"><use href="/assets/logo.svg?v=1793851919#logo"/></svg>
-        <span class="site-title">Leo's Blog</span>
-      </a>
-      <div class="header-right">
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/experiments/" class="nav-link">Experiments</a>
-        
-        <button class="language-toggle" type="button" data-i18n-toggle aria-label="Switch language to Portuguese (Brazil)" aria-pressed="false">
-          <span class="language-toggle-label" data-i18n-toggle-label>PT-BR</span>
-        </button>
-        
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark mode">
-          <svg class="theme-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="theme-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        
-          <a href="/" class="btn-profile">Back to Blog</a>
-        
-      </div>
-    </div>
+    <a class="site-brand" href="https://www.leonardopereira.com">Leonardo Pereira <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="true">Blog</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+      <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+    </button>
+    <svg class="drift" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -18 440 36 S725 66 810 36 S1015 0 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 -9 440 36 S725 61 810 36 S1015 6 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 0 440 36 S725 56 810 36 S1015 12 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 9 440 36 S725 51 810 36 S1015 18 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 18 440 36 S725 46 810 36 S1015 24 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 27 440 36 S725 41 810 36 S1015 30 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 36 440 36 S725 36 810 36 S1015 36 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 45 440 36 S725 31 810 36 S1015 42 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 54 440 36 S725 26 810 36 S1015 48 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 63 440 36 S725 21 810 36 S1015 54 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 72 440 36 S725 16 810 36 S1015 60 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 81 440 36 S725 11 810 36 S1015 66 1200 36"/>
+      <path vector-effect="non-scaling-stroke" d="M0 36 C220 36 255 90 440 36 S725 6 810 36 S1015 72 1200 36"/>
+    </svg>
   </header>
 
-  <main class="page-content">
-    
-
-
-<article class="post" data-i18n-post data-i18n-default-lang="en" data-i18n-active-lang="en">
+  <main class="page-content" id="content" tabindex="-1">
+    <article class="post">
   <header class="post-header">
-    <h1 class="post-title">
-      
-      <span data-i18n-text data-i18n-en="Welcome to My Blog!" data-i18n-pt-br="Bem-vindo ao Meu Blog!">Welcome to My Blog!</span>
-      
-    </h1>
+    <h1 class="post-title">Welcome to My Blog!</h1>
     <div class="post-meta">
-      
-      <time datetime="2025-03-12T15:18:17-04:00">
-        
-        <span data-i18n-text data-i18n-en="Mar 12, 2025" data-i18n-pt-br="12 de março de 2025">Mar 12, 2025</span>
-        
-      </time>
+      <time datetime="2025-03-12T15:18:17-04:00">Mar 12, 2025</time>
       
       
-      <span class="post-categories">
-        · <span data-i18n-text data-i18n-en="Categories:" data-i18n-pt-br="Categorias:">Categories:</span>
+      <span class="post-categories">·
         
+        <a href="/categories/#general">general</a>,
         
-        
-        <a href="/categories/#general" data-i18n-text data-i18n-en="general" data-i18n-pt-br="geral">general</a>, 
-        
-        
-        
-        <a href="/categories/#introduction" data-i18n-text data-i18n-en="introduction" data-i18n-pt-br="introdução">introduction</a>
+        <a href="/categories/#introduction">introduction</a>
         
       </span>
       
     </div>
   </header>
 
-  <div class="header-content-separator">
-    <div class="custom-hr"></div>
-  </div>
+  <hr>
 
-  <div class="post-content" data-i18n-content-root>
-    
-    <section class="post-content-language" data-i18n-content="en" lang="en">
-      <h2 id="hello-world">Hello World!</h2>
+  <div class="post-content">
+    <h2 id="hello-world">Hello World!</h2>
 
 <p>Hello! Welcome to my blog. I’ve been wanting to restart my blog for quite a while now. Most of the time I won’t be discussing lengthy subjects or writing comprehensive, in-depth tutorials. Instead, I’ll be sharing interesting things I’ve discovered on the web, my opinions on various topics, and occasionally insights and findings from my work.</p>
 
@@ -118,89 +95,31 @@
 
 <p>I work at <a href="https://www.shopify.com/careers">Shopify</a>! It’s the biggest Rails shop in the world, and I absolutely love it. Every single day brings some new discovery, which is awesome! You can learn more about Shopify’s open source philosophy <a href="https://shopify.engineering/shopify-open-source-philosophy">here</a>. Join me as we learn more about Ruby and Rails together. :)</p>
 
-    </section>
-    <section class="post-content-language" data-i18n-content="pt-br" lang="pt-BR" hidden>
-      <h2 id="olá-mundo">Olá, Mundo!</h2>
-
-<p>Olá! Bem-vindo ao meu blog. Faz bastante tempo que eu queria recomeçar meu blog. Na maior parte do tempo, não vou discutir assuntos longos nem escrever tutoriais completos e aprofundados. Em vez disso, vou compartilhar coisas interessantes que descobri na web, minhas opiniões sobre vários temas e, ocasionalmente, insights e descobertas do meu trabalho.</p>
-
-<h3 id="sobre-mim">Sobre mim</h3>
-
-<p>Eu trabalho na <a href="https://www.shopify.com/careers">Shopify</a>! É a maior empresa Rails do mundo, e eu amo isso de verdade. Todo santo dia traz alguma descoberta nova, o que é incrível! Você pode aprender mais sobre a filosofia open source da Shopify <a href="https://shopify.engineering/shopify-open-source-philosophy">aqui</a>. Venha comigo enquanto aprendemos mais sobre Ruby e Rails juntos. :)</p>
-
-    </section>
-    
   </div>
-
-  
   <div class="post-tags">
-    <strong><span data-i18n-text data-i18n-en="Tags:" data-i18n-pt-br="Tags:">Tags:</span></strong>
+    <strong>Tags:</strong>
     
+    <a href="/tags/#welcome" class="post-tag">welcome</a>
     
+    <a href="/tags/#jekyll" class="post-tag">jekyll</a>
     
-    <a href="/tags/#welcome" class="post-tag" data-i18n-text data-i18n-en="welcome" data-i18n-pt-br="boas-vindas">welcome</a>
+    <a href="/tags/#blog" class="post-tag">blog</a>
     
-    
-    
-    <a href="/tags/#jekyll" class="post-tag" data-i18n-text data-i18n-en="jekyll" data-i18n-pt-br="jekyll">jekyll</a>
-    
-    
-    
-    <a href="/tags/#blog" class="post-tag" data-i18n-text data-i18n-en="blog" data-i18n-pt-br="blog">blog</a>
-    
-  </div>
-  
-
-  <div class="post-navigation-separator">
-    <div class="custom-hr"></div>
   </div>
 
-  <div class="post-navigation">
-    <div class="post-navigation-prev">
-      
-    </div>
-    <div class="post-navigation-next">
-      
-      <a href="/2025/03/12/comments-and-storytelling/" title="Comments and Storytelling">
-        Comments and Storytelling &raquo;
-      </a>
-      
-    </div>
-  </div>
+  <nav class="post-navigation" aria-label="More posts">
+    <a rel="next" href="/2025/03/12/comments-and-storytelling/">
+      <span>Newer →</span>Comments and Storytelling
+    </a>
+  </nav>
 </article>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const postContent = document.querySelector('.post-content');
-    if (!postContent) return;
-
-    // Get all links within the post content only (not navigation or other areas)
-    const postContentLinks = postContent.getElementsByTagName('a');
-    
-    // For each link in the post content
-    for (let i = 0; i < postContentLinks.length; i++) {
-      const link = postContentLinks[i];
-      
-      // Skip links that are already set to open in a new window
-      if (!link.hasAttribute('target')) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
-      }
-      
-      // Skip links to the same site (internal links)
-      if (link.hostname === window.location.hostname) {
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-      }
-    }
-  });
-</script> 
   </main>
 
   <footer class="site-footer">
-    <div class="footer-line" aria-hidden="true"></div>
-    <p>Built with Jekyll · Set in Inter · Hosted on GitHub Pages</p>
-    <p class="footer-meta">© 2026 Leonardo Pereira · <a href="https://www.leonardopereira.com">leonardopereira.com</a> · <a href="/feed.xml">RSS</a></p>
+    <a href="/">All posts</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <!-- Google tag (gtag.js) -->
@@ -213,8 +132,7 @@
     gtag('config', 'G-PB8KG1169H');
   </script>
 
-  <!-- Custom scripts -->
   <script src="/assets/js/main.js"></script>
-  <script type="module" src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/dust.js"></script>
 </body>
 </html>
