@@ -1,5 +1,6 @@
 # Intrinsic pixels for Markdown images. Keep the source URL identical to the post.
 # The browser scales these proportions to the column or the author’s inline width.
+/assets/images/agency-and-taste.webp: [1344, 672]
 /assets/images/codereview.png: [1408, 537]
 /assets/images/human-in-the-loop.png: [1774, 887]
 /assets/images/human-loop-approved.png: [1254, 389]
@@ -13,6 +14,8 @@
 /assets/images/prepare-your-team-for-the-agentic-world.png: [1774, 887]
 /assets/images/sportlog1.png: [2494, 2164]
 /assets/images/sportlog2.png: [2192, 2124]
+/assets/images/toronto-port-ai-talk.webp: [1800, 1350]
+/assets/images/toronto-port-view.webp: [1800, 1261]
 /assets/images/whiteboard-defense.png: [1184, 1146]
 https://github.com/dantetekanem/pi-coder/raw/main/docs/assets/code.gif: [960, 626]
 https://github.com/dantetekanem/pi-coder/raw/main/docs/assets/diff.gif: [960, 626]

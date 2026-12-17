@@ -1,0 +1,146 @@
+.agency-chart {
+  margin: 2.25rem 0;
+  padding: 1rem 0 1.5rem;
+  border-block: 1px dotted var(--muted);
+  font: 400 .85rem/1.5 var(--mono);
+  color: var(--text);
+}
+.agency-chart figcaption, .review-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+}
+.agency-chart figcaption {
+  align-items: center;
+  font: 500 1.15rem/1.35 'Space Grotesk Variable', system-ui, sans-serif;
+}
+.agency-chart figcaption > span { flex: 1 1 10rem; }
+.chart-replay {
+  min-height: 44px;
+  padding: 0 .75rem;
+  border: 1px dotted var(--muted);
+  background: none;
+  color: var(--accent);
+  font: 500 .75rem/1 var(--mono);
+  cursor: pointer;
+}
+.chart-replay::before { content: '↻'; margin-right: .45em; font-size: 1.1rem; vertical-align: -.08em; }
+.chart-replay:is(:hover, :focus-visible) { color: var(--text); border-color: currentColor; }
+@media print, (prefers-reduced-motion: reduce) {
+  .chart-replay { display: none; }
+}
+.agency-chart small {
+  display: block;
+  color: var(--muted);
+  font: 400 .7rem/1.5 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+/* The bars share one scale. Clip the ink so the dots never stretch. */
+.review-row {
+  margin-top: 1.15rem;
+  font-size: clamp(.75rem, 2.8vw, .85rem);
+}
+.review-row strong { margin-left: auto; white-space: nowrap; }
+.review-row strong span {
+  display: inline-block;
+  min-width: 5.5ch;
+  border-left: 1px dotted var(--muted);
+  text-align: right;
+  color: var(--accent);
+}
+.review-row:first-of-type strong span { color: var(--muted); font-weight: 400; }
+.review-track { width: 100%; color: var(--border); }
+.review-bar { color: var(--accent); }
+.review-row:first-of-type .review-bar { color: var(--muted); }
+.review-track, .review-bar, .review-bar::after {
+  height: 24px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 1.8px) 0 0 / 6px 6px;
+}
+
+/* Text stays in the page's type scale while the SVG fits the reading column. */
+.ability-plot {
+  --zoom: 1;
+  position: relative;
+  height: clamp(16rem, 38vw, 21rem);
+  margin: 2.25rem .5rem 2.5rem calc(6ch + .65rem);
+  border: solid var(--muted);
+  border-width: 0 0 1px 1px;
+  color: var(--muted);
+  font-size: clamp(.7rem, 1.55vw, .83rem);
+}
+.ability-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(-3%);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.ability-scale { transform-origin: 0 100%; transform-box: view-box; transform: scaleY(var(--zoom)); }
+.ability-plot path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.ability-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 1 5; }
+.ability-average { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 5; }
+.ability-limit { color: var(--syn-deleted); stroke: currentColor; }
+.ability-trace { stroke-width: 3; }
+.ability-dots { stroke-width: 8; }
+.ability-dust { opacity: 0; stroke-width: 2; }
+.ability-plot span { position: absolute; }
+.ability-mark { right: calc(100% + .55rem); transform: translateY(50%); white-space: nowrap; }
+.ability-mark.ability-limit { bottom: calc(1% * var(--zoom)); }
+/* Fade the fine labels before 0, 50 and 100 crowd together. Keep both guides. */
+.ability-fine, .ability-mean { opacity: clamp(0, (var(--zoom) - 16) / 8, 1); }
+.ability-note, .ability-agents em {
+  transform: rotate(-3deg);
+  font: 500 clamp(1rem, 2.8vw, 1.4rem)/1.1 'Bradley Hand', 'Segoe Print', cursive;
+}
+.ability-note {
+  bottom: calc(1% * var(--zoom) + .85rem);
+  left: 4%;
+  width: min(45%, 21rem);
+  color: var(--syn-deleted);
+}
+.ability-mean { bottom: calc(.5% * var(--zoom) + .4rem); right: 2%; max-width: 58%; text-align: right; line-height: 1.2; }
+.ability-agents { top: 0; right: 6%; color: var(--accent); text-align: right; }
+.ability-agents em {
+  display: block;
+  margin-top: .4rem;
+  opacity: clamp(0, (1.6 - var(--zoom)) / .6, 1);
+}
+.ability-axis { top: calc(100% + .8rem); width: 100%; left: 0; text-align: center; }
+.ability-axis::before { content: '0'; float: left; }
+.ability-axis::after { content: 'n'; float: right; font-style: italic; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Leave a faint print under the animation, even in a suspended web view. */
+  .agency-chart[data-reveal] .review-bar { background-image: radial-gradient(circle, currentColor .95px, transparent 1.2px); }
+  .agency-chart[data-reveal="draw"] .review-bar::after {
+    content: '';
+    display: block;
+    animation: agency-ink 1.6s cubic-bezier(.23, 1, .32, 1) var(--delay, 0s) both;
+  }
+  .review-row:nth-of-type(2) { --delay: 150ms; }
+  .review-row:nth-of-type(3) { --delay: 300ms; }
+  @keyframes agency-ink {
+    from { clip-path: inset(-20% 100% -20% -1%); }
+    to { clip-path: inset(-20% -1% -20% -1%); }
+  }
+  .agency-chart[data-reveal="waiting"] .ability-plot { --zoom: 40; }
+  .agency-chart[data-reveal="waiting"] :is(.ability-trace, .ability-agents, .ability-top, .ability-half) { opacity: 0; }
+  .agency-chart[data-reveal="draw"] .ability-trace {
+    clip-path: inset(-12% calc(100% - var(--front) - .8%) -12% -2%);
+  }
+  .agency-chart[data-reveal="draw"] .ability-agents { opacity: clamp(0, (40 - var(--zoom)) / 24, 1); }
+  .agency-chart[data-reveal="draw"] .ability-dust {
+    clip-path: inset(-12% -2% -12% calc(var(--front) - 10%));
+    opacity: clamp(0, var(--zoom) - 1, .65);
+  }
+  .ability-dust use { transform: translateY(calc(var(--offset, 8px) / var(--zoom))); }
+  .ability-dust use:nth-child(even) { --offset: -8px; }
+  .ability-dust use:nth-child(3n) { --offset: 14px; }
+}
