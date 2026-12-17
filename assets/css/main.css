@@ -136,7 +136,6 @@ hr, .custom-hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--border);
   font-weight: 500;
   text-transform: uppercase;
 }
-.site-brand span { margin-left: .55rem; color: var(--muted); }
 .theme-toggle {
   min-height: 44px;
   color: var(--muted);
@@ -370,7 +369,7 @@ div.highlight pre {
   .drift path { animation: trail 3.6s cubic-bezier(.22,.68,.26,1) both; }
   .drift path:nth-child(even) { animation-direction: reverse; }
   @media (scripting: enabled) {
-    html:not(:has(:target)) :is(main h1, .post-line .post-title, .experiment-title) {
+    html:not(:has(:target)) :is(.about-text h1, .experiments-page h1, .experiment-title) {
       animation: gather 920ms ease-out backwards;
     }
   }
@@ -417,6 +416,6 @@ div.highlight pre {
   .post-content pre, .post-content pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media (max-width: 23rem) {
-  .site-brand { font-size: .775rem; }
+  .site-brand { font-size: .775rem; letter-spacing: .04em; }
   .post-index { gap: 0 .75rem; font-size: .8125rem; }
 }
