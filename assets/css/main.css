@@ -369,12 +369,11 @@ div.highlight pre {
   .drift path { animation: trail 3.6s cubic-bezier(.22,.68,.26,1) both; }
   .drift path:nth-child(even) { animation-direction: reverse; }
   @media (scripting: enabled) {
-    html:not(:has(:target)) :is(.about-text h1, .experiments-page h1, .experiment-title) {
+    html:not(:has(:target)) :is(.experiments-page h1, .experiment-title) {
       animation: gather 920ms ease-out backwards;
     }
   }
-  .post-header .post-meta, .post-index, .post-line .post-meta,
-  .about-text p, .about-portrait, .post-content > :first-child {
+  .post-index, .about-text p, .about-portrait, .post-content > :first-child {
     animation: read-in 480ms cubic-bezier(.22,.68,.26,1) backwards;
   }
   .post-line .post-title::after { transition: opacity 160ms, transform 180ms; }
